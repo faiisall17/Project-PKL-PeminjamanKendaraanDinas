@@ -5,256 +5,235 @@
 @section('content')
 
 <style>
+    /* BACKGROUND */
+    .history-bg {
+        position: relative;
+        padding: 50px 35px;
+        background: linear-gradient(135deg, #f0fdfa, #f8fafc);
+        border-radius: 22px;
+        overflow: hidden;
+    }
 
-/* BACKGROUND */
-.history-bg{
-position:relative;
-padding:60px 40px;
-background:linear-gradient(135deg,#eef7f2,#f8fbf9);
-border-radius:24px;
-overflow:hidden;
-}
+    /* DECORATION */
+    .history-bg::before {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        background: radial-gradient(circle, rgba(6,182,212,0.12), transparent);
+        top: -80px;
+        left: -80px;
+        border-radius: 50%;
+        filter: blur(50px);
+    }
 
-/* WAVE */
-.history-bg::before{
-content:"";
-position:absolute;
-bottom:0;
-left:0;
-width:100%;
-height:220px;
-background:url("https://svgshare.com/i/12hA.svg");
-background-size:cover;
-opacity:0.25;
-}
+    .history-bg::after {
+        content: "";
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, rgba(16,185,129,0.12), transparent);
+        bottom: -80px;
+        right: -80px;
+        border-radius: 50%;
+        filter: blur(50px);
+    }
 
-/* DECORATION */
-.bg-circle{
-position:absolute;
-width:300px;
-height:300px;
-background:radial-gradient(circle,rgba(37,99,235,0.15),transparent);
-border-radius:50%;
-top:-100px;
-left:-100px;
-filter:blur(45px);
-}
+    /* ANIMATION */
+    .fade-in {
+        animation: fadeIn 0.6s ease;
+    }
 
-.bg-circle2{
-position:absolute;
-width:300px;
-height:300px;
-background:radial-gradient(circle,rgba(16,185,129,0.15),transparent);
-border-radius:50%;
-bottom:-100px;
-right:-100px;
-filter:blur(45px);
-}
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 
-/* ANIMATION */
-.fade-in{
-animation:fadeIn .8s ease;
-}
+    /* TITLE */
+    .page-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #0f172a;
+    }
 
-@keyframes fadeIn{
-from{
-opacity:0;
-transform:translateY(20px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
+    /* CARD */
+    .card-modern {
+        border: none;
+        border-radius: 20px;
+        background: white;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
 
-/* CARD */
-.card-modern{
-border:none;
-border-radius:24px;
-background:white;
-box-shadow:0 20px 60px rgba(0,0,0,0.08);
-transition:.3s;
-}
+    /* TABLE */
+    .table-modern {
+        width: 100%;
+        font-size: 14px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
 
-/* TITLE */
-.page-title{
-font-size:28px;
-font-weight:600;
-margin-bottom:25px;
-}
+    .table-modern thead {
+        background: linear-gradient(135deg, #06b6d4, #0891b2);
+        color: white;
+    }
 
-/* TABLE */
-.table-modern{
-width:100%;
-table-layout:auto;
-font-size:15px;
-}
+    .table-modern th {
+        padding: 12px;
+        font-weight: 500;
+        text-align: center;
+    }
 
-.table-modern thead{
-background:linear-gradient(135deg,#1e3a8a,#1e40af);
-color:white;
-font-size:15px;
-}
+    .table-modern td {
+        padding: 12px;
+        text-align: center;
+        vertical-align: middle;
+        border-bottom: 1px solid #f1f5f9;
+    }
 
-.table-modern th,
-.table-modern td{
-padding:14px;
-text-align:center;
-vertical-align:middle;
-}
+    .table-modern tbody tr {
+        transition: 0.2s;
+    }
 
-.table-modern tbody tr{
-transition:.2s;
-}
+    .table-modern tbody tr:hover {
+        background: #f8fafc;
+    }
 
-.table-modern tbody tr:hover{
-background:#f1f5f9;
-transform:scale(1.002);
-}
+    /* BUTTON PRINT */
+    .btn-print {
+        background: linear-gradient(135deg, #06b6d4, #0891b2);
+        color: white;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        transition: 0.3s;
+    }
 
-/* BUTTON PRINT */
-.btn-print{
-background:linear-gradient(135deg,#2563eb,#1d4ed8);
-color:white;
-border:none;
-padding:8px 16px;
-border-radius:12px;
-font-size:14px;
-transition:.3s;
-}
+    .btn-print:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
 
-.btn-print:hover{
-transform:translateY(-2px);
-box-shadow:0 8px 20px rgba(0,0,0,0.2);
-}
-
+    /* SMALL TEXT */
+    .text-small {
+        font-size: 13px;
+    }
 </style>
-
 
 <div class="history-bg fade-in">
 
-<div class="bg-circle"></div>
-<div class="bg-circle2"></div>
+    <!-- TITLE -->
+    <h3 class="page-title">
+        Riwayat Peminjaman Kendaraan
+    </h3>
 
-<h3 class="page-title">
-Riwayat Peminjaman Kendaraan
-</h3>
+    <!-- ALERT -->
+    @if(session('success'))
+        <div class="alert alert-success shadow-sm">
+            {{ session('success') }}
+        </div>
+    @endif
 
-@if(session('success'))
-<div class="alert alert-success shadow-sm">
-{{ session('success') }}
-</div>
-@endif
+    <!-- CARD -->
+    <div class="card card-modern">
+        <div class="card-body p-4">
 
+            @if($peminjamans->isEmpty())
 
-<div class="card card-modern">
+                <div class="alert alert-info text-center mb-0">
+                    Belum ada data peminjaman.
+                </div>
 
-<div class="card-body p-5">
+            @else
 
-@if($peminjamans->isEmpty())
+                <div class="table-responsive">
 
-<div class="alert alert-info text-center mb-0">
-Belum ada data peminjaman.
-</div>
+                    <table class="table table-modern">
 
-@else
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>NIP</th>
+                                <th>Kendaraan</th>
+                                <th>Jabatan</th>
+                                <th>Tanggal</th>
+                                <th>Keperluan</th>
+                                <th>Dibuat</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
 
-<div class="table-responsive">
+                        <tbody>
+                            @foreach($peminjamans as $index => $pinjam)
 
-<table class="table table-modern">
+                                <tr>
+                                    <td class="fw-semibold">
+                                        {{ $index + 1 }}
+                                    </td>
 
-<thead>
-<tr>
-<th>No</th>
-<th>Nama</th>
-<th>NIP</th>
-<th>Kendaraan</th>
-<th>Jabatan</th>
-<th>Alamat</th>
-<th>Tanggal Pinjam</th>
-<th>Tanggal Kembali</th>
-<th>Keperluan</th>
-<th>Dibuat</th>
-<th>Aksi</th>
-</tr>
-</thead>
+                                    <td class="fw-semibold">
+                                        {{ $pinjam->nama_peminjam }}
+                                    </td>
 
-<tbody>
+                                    <td>
+                                        {{ $pinjam->nip }}
+                                    </td>
 
-@foreach($peminjamans as $index => $pinjam)
+                                    <td>
+                                        <div class="fw-semibold">
+                                            {{ $pinjam->kendaraan->merk }}
+                                        </div>
+                                        <div class="text-muted text-small">
+                                            {{ $pinjam->kendaraan->nopol }}
+                                        </div>
+                                    </td>
 
-<tr>
+                                    <td>{{ $pinjam->jabatan }}</td>
 
-<td class="fw-semibold">
-{{ $index + 1 }}
-</td>
+                                    <td class="text-small">
+                                        {{ \Carbon\Carbon::parse($pinjam->tanggal_pinjam)->format('d M Y') }}
+                                        <br>
+                                        s/d
+                                        <br>
+                                        {{ \Carbon\Carbon::parse($pinjam->tanggal_kembali)->format('d M Y') }}
+                                    </td>
 
-<td class="fw-semibold">
-{{ $pinjam->nama_peminjam }}
-</td>
+                                    <td class="text-small">
+                                        {{ $pinjam->keperluan }}
+                                    </td>
 
-<td>
-{{ $pinjam->nip }}
-</td>
+                                    <td class="text-small">
+                                        {{ $pinjam->created_at->format('d M Y H:i') }}
+                                    </td>
 
-<td>
-<div class="fw-semibold">
-{{ $pinjam->kendaraan->merk }}
-</div>
-<small class="text-muted">
-{{ $pinjam->kendaraan->nopol }}
-</small>
-</td>
+                                    <td>
+                                        <a href="{{ route('peminjaman.print', $pinjam->id) }}"
+                                           target="_blank"
+                                           class="btn btn-print">
+                                            🖨 Print
+                                        </a>
+                                    </td>
+                                </tr>
 
-<td>{{ $pinjam->jabatan }}</td>
+                            @endforeach
+                        </tbody>
 
-<td>{{ $pinjam->alamat }}</td>
+                    </table>
 
-<td>
-{{ \Carbon\Carbon::parse($pinjam->tanggal_pinjam)->format('d M Y') }}
-</td>
+                </div>
 
-<td>
-{{ \Carbon\Carbon::parse($pinjam->tanggal_kembali)->format('d M Y') }}
-</td>
+            @endif
 
-<td>
-<small>{{ $pinjam->keperluan }}</small>
-</td>
-
-<td>
-<small>
-{{ $pinjam->created_at->format('d M Y H:i') }}
-</small>
-</td>
-
-<td>
-
-<a href="{{ route('peminjaman.print', $pinjam->id) }}"
-target="_blank"
-class="btn btn-print">
-
-🖨 Print
-
-</a>
-
-</td>
-
-</tr>
-
-@endforeach
-
-</tbody>
-
-</table>
-
-</div>
-
-@endif
-
-</div>
-
-</div>
+        </div>
+    </div>
 
 </div>
 

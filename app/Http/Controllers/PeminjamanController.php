@@ -97,7 +97,7 @@ public function store(Request $request)
     // Jika ada bentrok
     if($bentrok){
         return back()->withErrors([
-            'kendaraan_id' => 'Mobil sedang dipakai pada tanggal tersebut'
+            'kendaraan_id' => 'Mobil yang dipilih sedang digunakan pada tanggal tersebut. Silakan ubah tanggal pemesanan atau pilih mobil lain yang tersedia.'
         ])->withInput();
     }
 

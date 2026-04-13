@@ -250,6 +250,9 @@ PIHAK KESATU telah menyerahkan kepada PIHAK KEDUA berupa :
 </table>
 
 <p>
+    Untuk dipinjam sementara dari Hari {{ $tanggal->translatedFormat('l, d F Y') }} s.d selesai, berdasarkan Surat Nomor: {{ $peminjaman->nomor_surat }}/{{ $peminjaman->kode_dinas }}/{{ $peminjaman->tahun }} perihal Permohonan Peminjaman Barang Inventaris
+</p>
+<p>
 Dengan ditandatanganinya berita acara ini maka kewajiban dan tanggung jawab berada pada pihak kedua sampai masa pengembalian.
 </p>
 
